@@ -67,10 +67,13 @@ statusRouter.get('/download/:jobId', async (c) => {
 
   scheduleCleanup([job.inputPath, job.outputPath]);
 
+  const contentType = job.outputContentType ?? 'video/mp4';
+  const ext = job.outputExt ?? 'mp4';
+
   return new Response(webStream, {
     headers: {
-      'Content-Type': 'video/mp4',
-      'Content-Disposition': `attachment; filename="compressed_${jobId}.mp4"`,
+      'Content-Type': contentType,
+      'Content-Disposition': `attachment; filename="compressed_${jobId}.${ext}"`,
       'Content-Length': String(fileStat.size),
     },
   });

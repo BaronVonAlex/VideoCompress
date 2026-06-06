@@ -2,14 +2,17 @@ interface Props {
   progress: number; // 0–100
   pass: 1 | 2;
   encoder: string;
+  kind?: 'video' | 'image';
 }
 
-export function ProgressBar({ progress, pass, encoder }: Props) {
+export function ProgressBar({ progress, pass, encoder, kind = 'video' }: Props) {
+  const label = kind === 'image' ? `Compressing — ${encoder}` : `Pass ${pass} / 2 — ${encoder}`;
+
   return (
     <div className="w-full">
       <div className="flex justify-between items-center mb-1">
         <span className="text-terminal-text-dim text-xs uppercase tracking-widest">
-          Pass {pass} / 2 — {encoder}
+          {label}
         </span>
         <span className="text-terminal-green text-xs font-bold">{progress}%</span>
       </div>

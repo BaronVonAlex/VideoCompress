@@ -23,6 +23,7 @@ import { detectEncoder, getEncoderLabel } from './services/gpu.ts';
 import { collectStaleJobs } from './services/jobs.ts';
 import { deleteFile } from './utils/cleanup.ts';
 import { compressRouter } from './routes/compress.ts';
+import { compressImageRouter } from './routes/compressImage.ts';
 import { statusRouter } from './routes/status.ts';
 
 // Check FFmpeg is available before doing anything else
@@ -59,6 +60,7 @@ setInterval(async () => {
 }, 10 * 60 * 1000);
 
 app.route('/api/compress', compressRouter);
+app.route('/api/compress-image', compressImageRouter);
 app.route('/api/status', statusRouter);
 
 // Expose detected encoder to frontend

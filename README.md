@@ -1,6 +1,11 @@
 # VideoCompress
 
-Local-only video compressor. Pick a hard max file size, get a guaranteed-under-limit output. GPU-accelerated (NVIDIA NVENC, AMD AMF, Intel QSV) with automatic CPU fallback. No uploads, no cloud — everything stays on your machine.
+Local-only **video and image** compressor. Pick a hard max file size, get a guaranteed-under-limit output. Video encoding is GPU-accelerated (NVIDIA NVENC, AMD AMF, Intel QSV) with automatic CPU fallback. No uploads, no cloud — everything stays on your machine.
+
+The app has two tabs:
+
+- **Video** — drop videos, pick a target size, get a guaranteed-under-limit MP4.
+- **Image** — drop images, pick a target size and output format (Original / JPG / WebP / PNG), get a guaranteed-under-limit image.
 
 ---
 
@@ -79,16 +84,26 @@ This builds the frontend, copies it into `public/`, and compiles everything into
 
 ## How it works
 
+### Video
+
 1. You drop a video and pick a target file size (e.g. 8 MB)
 2. The app calculates the required bitrate to hit that size
 3. FFmpeg runs a 2-pass encode — GPU uses NVENC with `multipass fullres`, CPU uses libx264 with `preset slow`
 4. The output is guaranteed to be at or under the target size (3% safety buffer)
 5. Files are cleaned up automatically after download
 
+### Image
+
+1. You drop an image, pick a target file size (e.g. 1 MB) and an output format
+2. For lossy formats (JPG/WebP), the app binary-searches the encoder quality for the highest quality that still fits the target
+3. If quality alone can't get under the target (or for lossless PNG), it progressively scales the resolution down until it fits
+4. The output is guaranteed to be at or under the target size (3% safety buffer)
+
 ## Tech stack
 
 - **Runtime** — Bun
 - **Backend** — Hono (TypeScript)
 - **Frontend** — React + Vite + Tailwind CSS
-- **Video engine** — FFmpeg (spawned as child process)
-- **Encoding** — NVIDIA NVENC / AMD AMF / Intel QSV / libx264 fallback
+- **Media engine** — FFmpeg (spawned as child process)
+- **Video encoding** — NVIDIA NVENC / AMD AMF / Intel QSV / libx264 fallback
+- **Image encoding** — FFmpeg mjpeg (JPG) / libwebp (WebP) / png with quality + scale search

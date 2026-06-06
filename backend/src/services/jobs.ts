@@ -2,6 +2,7 @@ export type JobStatus = 'queued' | 'processing' | 'done' | 'error';
 
 export interface JobState {
   jobId: string;
+  kind: 'video' | 'image';
   status: JobStatus;
   progress: number; // 0-100
   pass: 1 | 2;
@@ -10,6 +11,8 @@ export interface JobState {
   outputPath: string;
   inputSizeBytes: number;
   outputSizeBytes?: number;
+  outputExt?: string;
+  outputContentType?: string;
   errorMessage?: string;
   createdAt: number;
 }
@@ -25,6 +28,7 @@ export function createJob(
 ): JobState {
   const job: JobState = {
     jobId,
+    kind: 'video',
     status: 'queued',
     progress: 0,
     pass: 1,

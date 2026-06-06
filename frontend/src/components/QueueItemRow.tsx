@@ -5,6 +5,7 @@ export type ItemStatus = 'pending' | 'uploading' | 'processing' | 'done' | 'erro
 export interface QueueItem {
   localId: string;
   file: File;
+  kind: 'video' | 'image';
   status: ItemStatus;
   jobId: string | null;
   progress: number;
@@ -75,7 +76,7 @@ export function QueueItemRow({ item, onRemove }: Props) {
           {item.status === 'uploading' ? (
             <div className="text-terminal-text-dim text-xs animate-pulse">Uploading…</div>
           ) : (
-            <ProgressBar progress={item.progress} pass={item.pass} encoder={item.encoder} />
+            <ProgressBar progress={item.progress} pass={item.pass} encoder={item.encoder} kind={item.kind} />
           )}
         </div>
       )}
@@ -114,10 +115,11 @@ export function QueueItemRow({ item, onRemove }: Props) {
   );
 }
 
-export function makeQueueItem(file: File): QueueItem {
+export function makeQueueItem(file: File, kind: 'video' | 'image' = 'video'): QueueItem {
   return {
     localId: crypto.randomUUID(),
     file,
+    kind,
     status: 'pending',
     jobId: null,
     progress: 0,
