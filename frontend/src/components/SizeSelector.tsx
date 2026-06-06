@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
-const PRESETS = [8, 10, 25, 50];
+const DEFAULT_PRESETS = [8, 10, 25, 50];
 
 interface Props {
   value: number;
   onChange: (mb: number) => void;
+  presets?: number[];
 }
 
-export function SizeSelector({ value, onChange }: Props) {
+export function SizeSelector({ value, onChange, presets = DEFAULT_PRESETS }: Props) {
   const [custom, setCustom] = useState('');
   const [useCustom, setUseCustom] = useState(false);
 
@@ -30,7 +31,7 @@ export function SizeSelector({ value, onChange }: Props) {
     <div className="w-full">
       <p className="text-terminal-text-dim text-xs mb-2 uppercase tracking-widest">Target max size</p>
       <div className="flex gap-2 flex-wrap">
-        {PRESETS.map((mb) => (
+        {presets.map((mb) => (
           <button
             key={mb}
             onClick={() => selectPreset(mb)}
